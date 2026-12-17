@@ -116,6 +116,15 @@ locals {
     )
   }
 
+  # Keep the historical API endpoint/SAN default independent of SSH preferences.
+  control_plane_default_endpoint_ips = {
+    for k, v in module.control_planes : k => coalesce(
+      v.ipv4_address,
+      v.ipv6_address,
+      v.private_ipv4_address
+    )
+  }
+
   k3s-config = { for k, v in local.control_plane_nodes : k => merge(
     {
       node-name = module.control_planes[k].name

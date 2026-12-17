@@ -40,7 +40,7 @@ locals {
       )
     )
     :
-    (can(local.first_control_plane_ip) ? local.first_control_plane_ip : "unknown")
+    (can(local.first_control_plane_endpoint_ip) ? local.first_control_plane_endpoint_ip : "unknown")
   )
   kubeconfig_external = replace(replace(ssh_sensitive_resource.kubeconfig.result, "127.0.0.1", local.kubeconfig_server_address), "default", var.cluster_name)
   kubeconfig_parsed   = yamldecode(local.kubeconfig_external)
